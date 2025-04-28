@@ -1,7 +1,6 @@
-# Vocabulary
-This page is meant for a better understanding of what feature is what.
+> This page is meant for a better understanding of what feature is what.
 
-## Sonar
+# Sonar
 - `Mode` : The Sonar Mode (Classic/Streamer)  
 - `Channel` : The different Sonar Audio Channels (Master, Game, Chat, Media, Aux, Mic)
 - `Mix` : The two different channel for each Channels in Streamer Mode (Personal and Stream)
