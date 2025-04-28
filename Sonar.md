@@ -5,7 +5,8 @@
 # Playback Devices
 Playback Devices _(or redirection devices)_ are Windows devices that Sonar outputs the sound to.
 
-Thay have their special object :  
+### Record
+They have their special object :  
 ```csharp
 public record PlaybackDevice(string Id, string Name, DataFlow DataFlow, List<Tuple<Channel, Mode>> Channels, List<Mix> Mixes);
 ```
