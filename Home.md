@@ -8,3 +8,5 @@ This wiki is more a guide than a documentation.
   
 Before continuing, go check the vocabulary, else it can be hard to understand what is happening.  
 I tried to follow the vocabulary used by SteelSeries so it is better to understand what element is what.
+
+Last updated was for 1.1.0
