@@ -1,4 +1,5 @@
-> This page is meant for a better understanding of what feature is what.
+> This page is meant for a better understanding of what feature is what.  
+> Also I tried to follow SteelSeries' vocabulary so you can also refers to their docs
 
 # Sonar
 - `Mode` : The Sonar Mode (Classic/Streamer)  
