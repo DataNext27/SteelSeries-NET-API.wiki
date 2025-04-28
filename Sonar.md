@@ -45,7 +45,7 @@ void SetPlaybackDevice(string deviceId, Channel channel);
 void SetPlaybackDevice(string deviceId, Channel channel, Mode mode);
 void SetPlaybackDevice(string deviceId, Mix mix);
 ```
->#### Associated API Route
+> **Associated API Route**  
 >`/audioDevices`
 >`/classicRedirections`
 >`/streamRedirections`
