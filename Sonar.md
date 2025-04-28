@@ -124,4 +124,100 @@ The list of usable enums to represent something
 # Events
 Coming Soon...
 # Exceptions
-Coming Soon...
+Here is the list of every existing Exception with a little description  
+
+***
+
+```csharp
+SteelSeriesNotRunningException
+```  
+Thrown when SteelSeries GG is not started/running  
+
+***
+
+```csharp
+SonarNotRunningException
+```  
+Thrown when Sonar is not started or deactivated in the GG settings  
+  
+***
+
+```csharp
+ChannelNoStreamerSupportException
+```  
+Thrown when you tried to use a channel in a Streamer Mode Context/Method  
+> (e.g. with `GetPlaybackDevice(Channel, Mode);`, you can only give `Channel.MIC` with `Mode.STREAMER` because it is meant to get the Playback device of the Streamer Mode Mic else, you'll get this Exception) 
+  
+***
+
+```csharp
+ChannelNotFoundException
+```  
+Thrown when you pass a Channel that doesn't exist as an argument. Should never happen unless you create a new Channel enum.
+
+***
+
+```csharp
+ChatMixBalanceException
+```
+Thrown when you try to change the balance of ChatMix and you pass a too big number as an argument.
+
+***
+
+```csharp
+ChatMixDisabledException
+```
+Thrown when ChatMix is disabled and you try to change the balance.  
+(ChatMix is disabled when Game and Chat Channel's playback devices are not the same)
+
+***
+
+```csharp
+ConfigNotFoundException
+```
+Thrown when no Audio Configurations are found using a specific ID, or when the ID is null.
+
+***
+
+```csharp
+MasterChannelNotSupportedException
+```
+Thrown when you try to pass the Master Channel as an arg on a method that doesn't support the Master channel.  
+(e.g. Configs, Playback devices, Routed Processes...)
+
+***
+
+```csharp
+MixNotFoundException
+```
+Thrown when you pass a Mix channel that doesn't exist as an argument. Should never happen unless you create a new Mix enum.
+
+***
+
+```csharp
+PlaybackDeviceDataFlowException
+```
+Thrown when you try to change a Playback Device with another that doesn't have the same DataFlow direction.  
+(e.g. You try to set a Microphone (Input DataFlow) as the playback device of the Channel Game (Output DataFlow), this would make no sense)
+
+***
+
+```csharp
+PlaybackDeviceNotFoundException
+```
+Thrown when no Playback Device is set on a Channel or when no Playback Device are found using a specific ID, or when the ID is null.
+
+***
+
+```csharp
+RoutedProcessNotFoundException
+```
+Thrown when no Routed Processes are found using a specific ID, or when the ID is null.  
+Can also be thrown when a Routed Process Event occurs and the Event can't find the Routed Process' Channel.
+
+***
+
+```csharp
+SonarListenerNotConnectedException
+```
+Thrown when the Sonar Listener try to listen for event but the socket is not connected to the API. 
