@@ -1,0 +1,12 @@
+# Vocabulary
+This page is meant for a better understanding of what feature is what.
+
+## Sonar
+- `Mode` : The Sonar Mode (Classic/Streamer)  
+- `Channel` : The different Sonar Audio Channels (Master, Game, Chat, Media, Aux, Mic)
+- `Mix` : The two different channel for each Channels in Streamer Mode (Personal and Stream)
+- `ChatMix` : The ChatMix slider
+- `Configurations` : The audio configurations of each Channels
+- `Playback Devices` : The Windows devices Sonar output the sound to
+- `Routed Processes` : The audio processes that output their sound to a Channel
+- `Audience Monitoring` : The Streamer Mode feature to hear what the audience hears
