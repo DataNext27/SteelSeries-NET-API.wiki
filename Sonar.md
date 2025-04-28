@@ -1,7 +1,23 @@
 # Mode
+Coming Soon...
+> **Associated API Route**  
+> `/mode`
+
 # VolumeSettings
+Coming Soon...
+> **Associated API Route**  
+> `/volumeSettings/classic` `/volumeSettings/streamer`
+
 # ChatMix
+Coming Soon...
+> **Associated API Route**  
+> `/chatMix`
+
 # Configurations
+Coming Soon...
+> **Associated API Route**  
+> `/configs` `/configs/selected`
+
 # Playback Devices
 Playback Devices _(or redirection devices)_ are Windows devices that Sonar outputs the sound to.
 
@@ -47,12 +63,23 @@ void SetPlaybackDevice(string deviceId, Channel, Mode);
 void SetPlaybackDevice(string deviceId, Mix);
 ```
 > **Associated API Route**  
->`/audioDevices`
->`/classicRedirections`
->`/streamRedirections`
+> `/audioDevices` `/classicRedirections` `/streamRedirections`
+
+# Routed Processes
+Coming Soon...
+> **Associated API Route**  
+> `/AudioDeviceRouting`
+
 # Mixes
+Coming Soon...
+> **Associated API Route**  
+> `/streamRedirections`
 
 # Audience Monitoring
+Coming Soon...
+> **Associated API Route**  
+> `/streamRedirections/isStreamMonitoringEnabled`
+
 # Enums
 The list of usable enums to represent something
 
@@ -77,4 +104,6 @@ The list of usable enums to represent something
   * **INACTIVE**
   * **EXPIRED**
 # Events
+Coming Soon...
 # Exceptions
+Coming Soon...
