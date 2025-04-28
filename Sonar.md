@@ -9,11 +9,11 @@ Thay have their special object :
 ```csharp
 public record PlaybackDevice(string Id, string Name, DataFlow DataFlow, List<Tuple<Channel, Mode>> Channels, List<Mix> Mixes);
 ```
-* `Id` : The id of the Windows device
-* `Name` : The name of the Windows device
-* `DataFlow` : The direction of the data flow (Input or Output)
-* `Channels` :  The channels it is used on (also contains the streamer mode mic, that's why it is a tuple containing the Channel and the Mode)
-* `Mixes` : The mixes channels it is used on
+* `Id` : String | The id of the Windows device
+* `Name` : String | The name of the Windows device
+* `DataFlow` : [Enums](#enums) [DataFlow](#dataflow) | The direction of the data flow (Input or Output)
+* `Channels` : [Enums](#enums) [Channel](#channel) [Mode](#mode-1) | The [channels](#channel) it is used on (also contains the streamer mode mic, that's why it is a tuple containing the [Channel](#channel) and the [Mode](#mode-1))
+* `Mixes` : [Enums](#enums) [Mix](#mix) | The [mixes](#mix) channels it is used on
 
 ### Methods
 To retrieve all the playback devices usable
@@ -38,12 +38,12 @@ PlaybackDevice GetPlaybackDevice(string deviceId);
   
 To change the playback device of a Channel
 ```csharp
-void SetPlaybackDevice(PlaybackDevice device, Channel channel);
-void SetPlaybackDevice(PlaybackDevice device, Channel channel, Mode mode);
-void SetPlaybackDevice(PlaybackDevice device, Mix mix);
-void SetPlaybackDevice(string deviceId, Channel channel);
-void SetPlaybackDevice(string deviceId, Channel channel, Mode mode);
-void SetPlaybackDevice(string deviceId, Mix mix);
+void SetPlaybackDevice(PlaybackDevice, Channel);
+void SetPlaybackDevice(PlaybackDevice, Channel, Mode);
+void SetPlaybackDevice(PlaybackDevice, Mix mix);
+void SetPlaybackDevice(string deviceId, Channel);
+void SetPlaybackDevice(string deviceId, Channel, Mode);
+void SetPlaybackDevice(string deviceId, Mix);
 ```
 > **Associated API Route**  
 >`/audioDevices`
@@ -55,23 +55,23 @@ void SetPlaybackDevice(string deviceId, Mix mix);
 # Enums
 The list of usable enums to represent something
 
-* `Mode`
+* #### `Mode`
   * **CLASSIC**
   * **STREAMER**
-* `Channel`
+* #### `Channel`
   * **MASTER**
   * **GAME**
   * **CHAT**
   * **MEDIA**
   * **AUX**
   * **MIC**
-* `Mix`
+* #### `Mix`
   * **PERSONAL**
   * **STREAM**
-* `DataFlow`
+* #### `DataFlow`
   * **INPUT**
   * **OUTPUT**
-* `RoutedProcessState`
+* #### `RoutedProcessState`
   * **ACTIVE**
   * **INACTIVE**
   * **EXPIRED**
