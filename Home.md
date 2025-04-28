@@ -1,5 +1,6 @@
-Welcome to the SteelSeries-NET-API wiki!
-
+Welcome to the SteelSeries-NET-API wiki!  
+  
+You can use the pages on the right to navigate!
 > The wiki is still under construction.  
 > If an information is missing, try looking at you IDE intellisense
 
