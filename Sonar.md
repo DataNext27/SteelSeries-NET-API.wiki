@@ -1,5 +1,23 @@
 # Mode
-Coming Soon...
+Mode refers to the two modes available on Sonar, the Classic and the Streamer mode
+### Enums
+They have their own enums ([Mode](#mode-1)):
+```csharp
+public enum Mode
+{
+    CLASSIC,
+    STREAMER
+}
+```
+### Methods
+To get the currently used mode
+```csharp
+Mode Get();
+```
+To change the mode to a new one
+```csharp
+void Set(Mode);
+```
 > **Associated API Route**  
 > `/mode`
 
@@ -28,9 +46,9 @@ public record PlaybackDevice(string Id, string Name, DataFlow DataFlow, List<Tup
 ```
 * `Id` : String | The id of the Windows device
 * `Name` : String | The name of the Windows device
-* `DataFlow` : [Enums](#enums) [DataFlow](#dataflow) | The direction of the data flow (Input or Output)
-* `Channels` : [Enums](#enums) [Channel](#channel) [Mode](#mode-1) | The [channels](#channel) it is used on (also contains the streamer mode mic, that's why it is a tuple containing the [Channel](#channel) and the [Mode](#mode-1))
-* `Mixes` : [Enums](#enums) [Mix](#mix) | The [mixes](#mix) channels it is used on
+* `DataFlow` : [Enums](#enums-1) [DataFlow](#dataflow) | The direction of the data flow (Input or Output)
+* `Channels` : [Enums](#enums-1) [Channel](#channel) [Mode](#mode-1) | The [channels](#channel) it is used on (also contains the streamer mode mic, that's why it is a tuple containing the [Channel](#channel) and the [Mode](#mode-1))
+* `Mixes` : [Enums](#enums-1) [Mix](#mix) | The [mixes](#mix) channels it is used on
 
 ### Methods
 To retrieve all the playback devices usable
