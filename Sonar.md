@@ -22,12 +22,48 @@ void Set(Mode);
 > `/mode`
 
 # VolumeSettings
-Wiki Coming Soon...
+VolumeSettings regroups the volume and mute management for each Channels and Mixes.
+### Methods
+To get the volume of a [Channel](#channel) or a [Mix](#mix)
+```csharp
+double GetVolume(Channel);
+double GetVolume(Channel, Mix);
+```
+To get the mute state of a Channel or a Mix
+```csharp
+bool GetMute(Channel);
+bool GetMute(Channel, Mix);
+```
+To change the volume of a Channel or a Mix
+```csharp
+void SetVolume(double, Channel);
+void SetVolume(double, Channel, Mix);
+```
+To mute or unmute a Channel or a Mix (true = mute, false = unmute);
+```csharp
+void SetMute(bool, Channel);
+void SetMute(bool, Channel, Mix);
+```
 > **Associated API Route**  
 > `/volumeSettings/classic` `/volumeSettings/streamer`
 
 # ChatMix
-Wiki Coming Soon...
+ChatMix is the slider under the Game and Chat Channels.  
+It can be active or inactive. It is active when the same Playback Device is set to Game and Chat channels.  
+(active = true, inactive = false)  
+### Methods
+To get the current balance of ChatMix
+```csharp
+double GetBalance();
+```
+To get the current state of ChatMix
+```csharp
+bool GetState();
+```
+To change the balance of ChatMix (only works when ChatMix is active)
+```csharp
+void SetBalance(double balance);
+```
 > **Associated API Route**  
 > `/chatMix`
 
@@ -151,8 +187,11 @@ void RouteProcessToChannel(RoutedProcess, Channel);
 
 # Mixes
 Mixes are the 2 seperates channels of each Channels in Streamer Mode  
-This are the 2 Mix of the Game Channel, Personal and Stream, and they are actually activated  
-![image](https://github.com/user-attachments/assets/98e7ff2e-4b7f-4d9f-bdb4-86973b494822)  
+This are the 2 Mix of the Game Channel.  
+The Personal Mix on the left and the Stream Mix on the right.  
+They are actually both activated as there is the green dot, and there icons aren't crossed out.  
+![image](https://github.com/user-attachments/assets/1bb9c854-a2d9-4788-96ad-10f5356f8aca)  
+
 ### Enums
 They have their own enums ([Mix](#mix)):
 ```csharp
