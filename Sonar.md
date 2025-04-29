@@ -101,15 +101,19 @@ Aux | Chrome | Inactive
   
 Notice there is not the Chat Channel, because we didn't route chrome to Chat at least once.  
 So each channel has an instance of a routed process but it is only active in one.  
+  
 **There is one exception to this! : The Mic Channel**  
-One routed process, can be active at the same time in the Mic Channel and in any other Channel.
-e.g. : Let's take Discord as an example and let's admit you are connected to a discord channel.
+One routed process, can be active at the same time in the Mic Channel and in any other Channel.  
+e.g. : Let's take Discord as an example and let's admit you are connected to a discord channel :  
 Channel | Routed Processes | State
 --- | --- | ---
 Game | Chrome, Discord | Inactive, Incative
 Chat | Discord | Active
 Media | Chrome | Active
-Aux | Chrome | Inactive  
+Aux | Chrome | Inactive
+Mic | Discord | Active  
+  
+Discord is an audio process that needs an Input and an Output, that's why the routed process can be active in 2 different Channels.
 ### Record
 They have their special object :  
 ```csharp
@@ -121,6 +125,27 @@ public record RoutedProcess(int ProcessId, string ProcessName, string DisplayNam
 * `State` : [Enums](#enums-2) [RoutedProcessState](#routedprocessstate) | The state of the routed process on this Channel
 * `Channel` : [Enums](#enums-2) [Channel](#channel) | The Channel of the routed process
 * `ProcessPath` : String | The location of the exe of the routed process
+### Methods
+To retrieve all the Routed Processes or all the active routed processes
+```csharp
+IEnumerable<RoutedProcess> GetAllRoutedProcesses();
+IEnumerable<RoutedProcess> GetAllActiveRoutedProcesses();
+```
+To retrieve the Routed Processes of a Channel
+```csharp
+IEnumerable<RoutedProcess> GetRoutedProcesses(Channel);
+IEnumerable<RoutedProcess> GetActiveRoutedProcesses(Channel);
+```
+To retrieve the Routed Processes of an audio process by giving its ID
+```csharp
+IEnumerable<RoutedProcess> GetRoutedProcessesById(int processId);
+IEnumerable<RoutedProcess> GetActiveRoutedProcessesById(int processId);
+```
+To route an audio process or reroute an existing Routed Process
+```csharp
+void RouteProcessToChannel(int processId, Channel);
+void RouteProcessToChannel(RoutedProcess, Channel);
+```
 > **Associated API Route**  
 > `/AudioDeviceRouting`
 
