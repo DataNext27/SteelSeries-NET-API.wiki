@@ -1,3 +1,6 @@
+Here you'll find everything related to Sonar.  
+It is separated in multiple categories, same as in code.  
+  
 # Mode
 Mode refers to the two modes available on Sonar, the Classic and the Streamer mode
 ### Enums
@@ -68,7 +71,35 @@ void SetBalance(double balance);
 > `/chatMix`
 
 # Configurations
-Wiki Coming Soon...
+Configurations _(or Audio Configurations)_ are the preset settings you can use for each channels.
+### Record
+They have their special object :  
+```csharp
+public record SonarAudioConfiguration(string Id, string Name, Channel AssociatedChannel);
+```
+* `Id` : String | The id of the Config
+* `Name` : String | The name of the Config
+* `AssociatedChannel` : [Enums](#enums-2) [Channel](#channel) | The Channel where the Config is usable
+### Methods
+To get all existing Configs
+```csharp
+IEnumerable<SonarAudioConfiguration> GetAllAudioConfigurations();
+```
+To get all Configs of a Channel or the one currently in use
+```csharp
+IEnumerable<SonarAudioConfiguration> GetAudioConfigurations(Channel);
+SonarAudioConfiguration GetSelectedAudioConfiguration(Channel);
+```
+To get an audio config from its ID
+```csharp
+SonarAudioConfiguration GetAudioConfiguration(string configId);
+```
+To change the selected config of a channel. A config is designed for one channel, so just giving the ID is sufficient to find the channel.
+```csharp
+void SetConfig(string configId);
+void SetConfig(SonarAudioConfiguration);
+void SetConfigByName(Channel, string name);
+```
 > **Associated API Route**  
 > `/configs` `/configs/selected`
 
