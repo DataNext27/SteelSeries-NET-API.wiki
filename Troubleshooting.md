@@ -18,3 +18,4 @@ Simply do
 Console.WriteLine(SonarRetriever.Instance.WebServerAddress());
 ```
 Then you can use the associated api route pinned under each categories.
+e.g. : `http://localhost:xxxxx/mode` will show you the current sonar mode
