@@ -1,6 +1,7 @@
 # Issues
-If you have an issue, do whatever you need to fix it.
-Idk, open an issue, or clone the repo, find a fix for your problem and the open a pull request
+If you have an issue, do whatever you need to fix it.  
+Idk, open an issue, or clone the repo, find a fix for your problem and the open a pull request.  
+_Please don't, i lost my mind doing this library_
 
 # FAQ
 ## Sonar doesn't seems to update when i call a method?  
