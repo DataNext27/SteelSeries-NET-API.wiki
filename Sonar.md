@@ -22,17 +22,17 @@ void Set(Mode);
 > `/mode`
 
 # VolumeSettings
-Coming Soon...
+Wiki Coming Soon...
 > **Associated API Route**  
 > `/volumeSettings/classic` `/volumeSettings/streamer`
 
 # ChatMix
-Coming Soon...
+Wiki Coming Soon...
 > **Associated API Route**  
 > `/chatMix`
 
 # Configurations
-Coming Soon...
+Wiki Coming Soon...
 > **Associated API Route**  
 > `/configs` `/configs/selected`
 
@@ -84,17 +84,17 @@ void SetPlaybackDevice(string deviceId, Mix);
 > `/audioDevices` `/classicRedirections` `/streamRedirections`
 
 # Routed Processes
-Coming Soon...
+Wiki Coming Soon...
 > **Associated API Route**  
 > `/AudioDeviceRouting`
 
 # Mixes
-Coming Soon...
+Wiki Coming Soon...
 > **Associated API Route**  
 > `/streamRedirections`
 
 # Audience Monitoring
-Coming Soon...
+Wiki Coming Soon...
 > **Associated API Route**  
 > `/streamRedirections/isStreamMonitoringEnabled`
 
@@ -121,8 +121,72 @@ The list of usable enums to represent something
   * **ACTIVE**
   * **INACTIVE**
   * **EXPIRED**
+
 # Events
-Coming Soon...
+Here the list the differents events.  
+They are called when a PUT request is made, so when you modify something on GG or by using a method od this library.  
+So pay attention, some event comes from your code.
+  
+### `OnSonarModeChange`  
+Called when the mode is changed.  
+Returns a <ins>SonarModeEvent</ins> which contains :  
+* `NewMode` : The new mode that is set
+  
+### `OnSonarVolumeChange`  
+Called when the volume of a Channel or Mix is changed.  
+Returns a <ins>SonarVolumeEvent</ins> which contains :  
+* `Volume` : The new volume that is set
+* `Mode` : The Mode in which the volume changement occured
+* `Channel` : The Channel that got its volume changed
+* `Mix?` : If in streamer mode, the mix that got its volume changed
+  
+### `OnSonarMuteChange`  
+Called when a Channel or Mix gets muted or unmuted.  
+Returns a <ins>SonarMuteEvent</ins> which contains :  
+* `Muted` : The new muted state
+* `Mode` : The Mode in which the mute changement occured
+* `Channel` : The Channel that got muted or unmuted
+* `Mix?` : If in streamer mode, the mix that got muted or unmuted
+  
+### `OnSonarConfigChange`  
+Called when the Audio Config of a channel is changed.  
+Returns a <ins>SonarConfigEvent</ins> which contains :  
+* `ConfigId` : The id of the new config  
+  
+To get the associated channel, you can use `GetAudioConfiguration(string configId).AssociatedChannel;`
+  
+### `OnSonarChatMixChange`  
+Called when the ChatMix Balance is changed.  
+Returns a <ins>SonarChatMixEvent</ins> which contains :  
+* `Balance` : The new balance in double
+  
+### `OnSonarPlaybackDeviceChange`  
+Called when the Playback Device of a Channel or Mix is changed.  
+Returns a <ins>SonarPlaybackDeviceEvent</ins> which contains :  
+* `PlaybackDeviceId` : The ID of the new playback device
+* `Mode` : The mode in which the changement occured
+* `Channel?` : The Channel that got its playback device changed (Always MIC in streamer mode)
+* `Mix?` : The mix that got its playback device changed
+  
+### `OnSonarRoutedProcessChange`  
+Called when an audio process is routed to a new Channel.  
+Returns a <ins>SonarRoutedProcessEvent</ins> which contains :  
+* `ProcessId` : The ID of the new audio process
+* `NewChannel` : The Channel that got the new audio process
+  
+### `OnSonarMixChange`  
+Called when a Mix of a Channel gets activated or deactivated.  
+Returns a <ins>SonarMixEvent</ins> which contains :  
+* `NewState` : The new state of the mix (activated/deactivated => true/false)
+* `Channel` : The Channel on which the event happened
+* `Mix` : The mix that got activated or deactivated
+  
+### `OnSonarAudienceMonitoringChange`  
+Called when Audience Monitoring feature gets activated or deactivated.  
+Returns a <ins>SonarAudienceMonitoringEvent</ins> which contains :  
+* `NewState` : The new state of the audience monitoring (activated/deactivated => true/false)
+  
+
 # Exceptions
 Here is the list of every existing Exception with a little description  
 
