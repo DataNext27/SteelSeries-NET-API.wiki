@@ -37,7 +37,9 @@ Wiki Coming Soon...
 > `/configs` `/configs/selected`
 
 # Playback Devices
-Playback Devices _(or redirection devices)_ are Windows devices that Sonar outputs the sound to.
+Playback Devices _(or redirection devices)_ are Windows devices that Sonar outputs the sound to.  
+This is the playback device of my Chat Channel  
+![image](https://github.com/user-attachments/assets/a4c7519a-c852-4229-b743-d576fc4647bf)
 
 ### Record
 They have their special object :  
@@ -46,9 +48,9 @@ public record PlaybackDevice(string Id, string Name, DataFlow DataFlow, List<Tup
 ```
 * `Id` : String | The id of the Windows device
 * `Name` : String | The name of the Windows device
-* `DataFlow` : [Enums](#enums-1) [DataFlow](#dataflow) | The direction of the data flow (Input or Output)
-* `Channels` : [Enums](#enums-1) [Channel](#channel) [Mode](#mode-1) | The [channels](#channel) it is used on (also contains the streamer mode mic, that's why it is a tuple containing the [Channel](#channel) and the [Mode](#mode-1))
-* `Mixes` : [Enums](#enums-1) [Mix](#mix) | The [mixes](#mix) channels it is used on
+* `DataFlow` : [Enums](#enums-2) [DataFlow](#dataflow) | The direction of the data flow (Input or Output)
+* `Channels` : [Enums](#enums-2) [Channel](#channel) [Mode](#mode-1) | The [channels](#channel) it is used on (also contains the streamer mode mic, that's why it is a tuple containing the [Channel](#channel) and the [Mode](#mode-1))
+* `Mixes` : [Enums](#enums-2) [Mix](#mix) | The [mixes](#mix) channels it is used on
 
 ### Methods
 To retrieve all the playback devices usable
@@ -84,17 +86,89 @@ void SetPlaybackDevice(string deviceId, Mix);
 > `/audioDevices` `/classicRedirections` `/streamRedirections`
 
 # Routed Processes
-Wiki Coming Soon...
+Routed Processes are audio processes that output their audio to a Sonar Channel.  
+This is the Youtube Music app routed to the Media Channel  
+![image](https://github.com/user-attachments/assets/62a9e1b2-e60c-4479-b5b3-25e74fe81d52)  
+  
+A Routed Process has a state, it can be either _Active_, _Inactive_, or _Expired_.  
+It's possible that an Audio Process is routed to multiple Channels, but it is always active only on one of them.  
+e.g. : Let's admit we routed Chrome to Game, the Aux by mistake and then Media to correct ourself. We would have : 
+Channel | Routed Processes | State
+--- | --- | ---
+Game | Chrome | Inactive
+Media | Chrome | Active
+Aux | Chrome | Inactive  
+  
+Notice there is not the Chat Channel, because we didn't route chrome to Chat at least once.  
+So each channel has an instance of a routed process but it is only active in one.  
+**There is one exception to this! : The Mic Channel**  
+One routed process, can be active at the same time in the Mic Channel and in any other Channel.
+e.g. : Let's take Discord as an example and let's admit you are connected to a discord channel.
+Channel | Routed Processes | State
+--- | --- | ---
+Game | Chrome, Discord | Inactive, Incative
+Chat | Discord | Active
+Media | Chrome | Active
+Aux | Chrome | Inactive  
+### Record
+They have their special object :  
+```csharp
+public record RoutedProcess(int ProcessId, string ProcessName, string DisplayName, RoutedProcessState State, Channel Channel, string ProcessPath);
+```
+* `ProcessId` : String | The id of the audio process
+* `ProcessName` : String | The name of the audio process (e.g. "steam.exe")
+* `DisplayName` : String | The friendly name of the audio process (e.g. "Steam")
+* `State` : [Enums](#enums-2) [RoutedProcessState](#routedprocessstate) | The state of the routed process on this Channel
+* `Channel` : [Enums](#enums-2) [Channel](#channel) | The Channel of the routed process
+* `ProcessPath` : String | The location of the exe of the routed process
 > **Associated API Route**  
 > `/AudioDeviceRouting`
 
 # Mixes
-Wiki Coming Soon...
+Mixes are the 2 seperates channels of each Channels in Streamer Mode  
+This are the 2 Mix of the Game Channel, Personal and Stream, and they are actually activated  
+![image](https://github.com/user-attachments/assets/98e7ff2e-4b7f-4d9f-bdb4-86973b494822)  
+### Enums
+They have their own enums ([Mix](#mix)):
+```csharp
+public enum Mix
+{
+    PERSONAL,
+    STREAM
+}
+```
+### Methods
+To get the current state of a mix (activated = true)
+```csharp
+bool GetState(Channel, Mix);
+```
+To change state to the one you want
+```csharp
+void SetState(bool newState, Channel, Mix);
+```
+Or
+```csharp
+void Activate(Channel, Mix);
+void Deactivate(Channel, Mix);
+```
 > **Associated API Route**  
 > `/streamRedirections`
 
 # Audience Monitoring
-Wiki Coming Soon...
+Audience Monitoring is a Streamer Mode feature that allows the user to hear what the audience would hear.  
+It is this button on the Master Channel  
+![image](https://github.com/user-attachments/assets/2b82b75a-dec9-440f-a190-9161c4d6de48)  
+Since it's either activated or deactivated => true or false
+
+### Methods
+To get the actual state of the Audience Monitoring (true = activated)
+```csharp
+bool GetState();
+```
+To change the state of the Audience Monitoring
+```csharp
+void SetState(bool);
+```
 > **Associated API Route**  
 > `/streamRedirections/isStreamMonitoringEnabled`
 
